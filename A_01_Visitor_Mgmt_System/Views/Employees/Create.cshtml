@@ -1,0 +1,49 @@
+﻿@model A_01_Visitor_Mgmt_System.Models.Employee
+
+@{
+    ViewBag.Title = "Create Employee";
+}
+
+<h2 class="mt-3 text-center">Create Employee</h2>
+
+<div class="card shadow-sm p-4 mx-auto mt-4" style="max-width: 500px;">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <h4 class="mb-3">Employee Details</h4>
+        @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+        <div class="mb-3">
+            @Html.LabelFor(model => model.EmployeeName, htmlAttributes: new { @class = "form-label" })
+            @Html.EditorFor(model => model.EmployeeName, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter employee name" } })
+            @Html.ValidationMessageFor(model => model.EmployeeName, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(model => model.Department, htmlAttributes: new { @class = "form-label" })
+            @Html.EditorFor(model => model.Department, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter department" } })
+            @Html.ValidationMessageFor(model => model.Department, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(model => model.Mobile, htmlAttributes: new { @class = "form-label" })
+            @Html.EditorFor(model => model.Mobile, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter mobile number" } })
+            @Html.ValidationMessageFor(model => model.Mobile, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="d-grid">
+            <input type="submit" value="Create" class="btn btn-primary" />
+        </div>
+    }
+
+    <div class="mt-3 text-center">
+        @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-link" })
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/Scripts/jquery-1.10.2.min.js"></script>
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+}

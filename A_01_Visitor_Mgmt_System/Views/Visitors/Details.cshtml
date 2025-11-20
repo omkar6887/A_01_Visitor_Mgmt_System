@@ -1,0 +1,41 @@
+﻿@model A_01_Visitor_Mgmt_System.Models.Visitor
+
+@{
+    ViewBag.Title = "Visitor Details";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Visitor Details</h4>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Full Name</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.FullName)</dd>
+
+                <dt class="col-sm-3">Mobile</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Mobile)</dd>
+
+                <dt class="col-sm-3">Email</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Email)</dd>
+
+                <dt class="col-sm-3">Address</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Address)</dd>
+
+                <dt class="col-sm-3">Purpose</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Purpose)</dd>
+
+                <dt class="col-sm-3">ID Proof</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.IdProof)</dd>
+
+                <dt class="col-sm-3">Created Date</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.CreatedDate)</dd>
+            </dl>
+            <div class="mt-4">
+                @Html.ActionLink("Edit", "Edit", new { id = Model.VisitorId }, new { @class = "btn btn-primary me-2" })
+                @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary" })
+            </div>
+        </div>
+    </div>
+</div>

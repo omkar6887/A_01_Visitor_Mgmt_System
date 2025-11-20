@@ -1,0 +1,74 @@
+﻿@model A_01_Visitor_Mgmt_System.Models.Visit
+@{
+    ViewBag.Title = "Create Visit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Create Visit</h2>
+
+@using (Html.BeginForm("Create", "Visits", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="mb-3">
+        @Html.LabelFor(m => m.VisitorId, "Visitor")
+        @Html.DropDownList("VisitorId", (SelectList)ViewBag.VisitorId, "-- Select Visitor --", new { @class = "form-select" })
+        @Html.ValidationMessageFor(m => m.VisitorId, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.EmployeeId, "Employee")
+        @Html.DropDownList("EmployeeId", (SelectList)ViewBag.EmployeeId, "-- Select Employee --", new { @class = "form-select" })
+        @Html.ValidationMessageFor(m => m.EmployeeId, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.InTime)
+        @Html.EditorFor(m => m.InTime, new { htmlAttributes = new { @class = "form-control", type = "datetime-local" } })
+        @Html.ValidationMessageFor(m => m.InTime, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.OutTime)
+        @Html.EditorFor(m => m.OutTime, new { htmlAttributes = new { @class = "form-control", type = "datetime-local" } })
+        @Html.ValidationMessageFor(m => m.OutTime, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Remarks)
+        @Html.TextAreaFor(m => m.Remarks, new { @class = "form-control", rows = 3 })
+    </div>
+
+    <div class="mb-3">
+        <label>Visitor Photo</label>
+        <input type="file" name="PhotoFile" class="form-control" id="photoInput" />
+        <img id="photoPreview" style="display:none; width:120px; margin-top:10px;" />
+    </div>
+
+    <div class="mb-3">
+        <input type="submit" value="Create" class="btn btn-success" />
+        @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary" })
+    </div>
+}
+
+@section Scripts {
+    <script>
+        document.getElementById("photoInput").onchange = function (event) {
+            var reader = new FileReader();
+            reader.onload = function () {
+                var output = document.getElementById("photoPreview");
+                output.src = reader.result;
+                output.style.display = "block";
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        };
+    </script>
+}
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+<!-- jQuery Validate -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+
+<!-- jQuery Validate Unobtrusive -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate-unobtrusive/3.2.13/jquery.validate.unobtrusive.min.js"></script>
+

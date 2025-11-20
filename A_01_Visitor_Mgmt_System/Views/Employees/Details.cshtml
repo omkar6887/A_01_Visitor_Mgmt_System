@@ -1,0 +1,27 @@
+﻿@model A_01_Visitor_Mgmt_System.Models.Employee
+
+@{
+    ViewBag.Title = "Employee Details";
+}
+
+<h2 class="mt-3 text-center">Employee Details</h2>
+
+<div class="card shadow-sm p-4 mx-auto mt-4" style="max-width: 500px;">
+    <h5 class="mb-3">Employee Information</h5>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-4">Name</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.EmployeeName)</dd>
+
+        <dt class="col-sm-4">Department</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.Department)</dd>
+
+        <dt class="col-sm-4">Mobile</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.Mobile)</dd>
+    </dl>
+
+    <div class="d-flex justify-content-between mt-4">
+        @Html.ActionLink("Edit", "Edit", new { id = Model.EmployeeId }, new { @class = "btn btn-primary" })
+        @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary" })
+    </div>
+</div>

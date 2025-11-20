@@ -1,0 +1,112 @@
+﻿@model IEnumerable<A_01_Visitor_Mgmt_System.Models.Visit>
+
+<div class="container mt-4">
+    <h2 class="mb-4">Dashboard</h2>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Total Visitors</h5>
+                    <h2 class="card-text">@ViewBag.TotalVisitors</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-dark bg-warning h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Today's Visits</h5>
+                    <h2 class="card-text">@ViewBag.VisitsToday</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-white bg-success h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Currently Inside</h5>
+                    <h2 class="card-text">@ViewBag.CurrentlyInside</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-white bg-dark h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Total Employees</h5>
+                    <h2 class="card-text">@ViewBag.TotalEmployees</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr />
+
+    <h4 class="mb-3">Recent Visitors</h4>
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Visitor</th>
+                    <th>Purpose</th>
+                    <th>Check-In</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var v in Model)
+                {
+                    <tr>
+                        <td>@(v.Visitor != null ? v.Visitor.FullName : "N/A")</td>
+                        <td>@(v.Visitor != null ? v.Visitor.Purpose : "N/A")</td>
+                        <td>@(v.CheckIn != null ? v.CheckIn.Value.ToString("dd/MM/yyyy HH:mm") : "N/A")</td>
+                        <td>
+                            @if (v.CheckOut == null)
+                            {
+                                <span class="badge bg-warning text-dark">Inside</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">Checked Out</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <hr />
+
+    <h4 class="mb-3">Visits in Last 7 Days</h4>
+    <div class="card p-3 shadow-sm mb-4">
+        <canvas id="visitsChart" style="height: 300px;"></canvas>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    var ctx = document.getElementById('visitsChart').getContext('2d');
+    var visitsChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: @Html.Raw(Json.Encode(ViewBag.ChartLabels)),
+            datasets: [{
+                label: 'Visits',
+                data: @Html.Raw(Json.Encode(ViewBag.ChartData)),
+                backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: true, position: 'top' },
+                tooltip: { enabled: true }
+            },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+</script>

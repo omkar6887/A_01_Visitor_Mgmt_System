@@ -10,15 +10,13 @@ namespace A_01_Visitor_Mgmt_System.Controllers
 {
     public class EmployeesController : Controller
     {
-        private VisitorDBEntities1 db = new VisitorDBEntities1(); // unified DB context
+        private VisitorDBEntities1 db = new VisitorDBEntities1(); 
 
-        // GET: Employees
         public ActionResult Index()
         {
             return View(db.Employees.ToList());
         }
 
-        // GET: Employees/Details/5
         public ActionResult Details(int? id)
         {
             if (id == null) return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
@@ -29,13 +27,11 @@ namespace A_01_Visitor_Mgmt_System.Controllers
             return View(employee);
         }
 
-        // GET: Employees/Create
         public ActionResult Create()
         {
             return View();
         }
 
-        // POST: Employees/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Create([Bind(Include = "EmployeeId,EmployeeName,Department,Mobile")] Employee employee)
@@ -49,7 +45,6 @@ namespace A_01_Visitor_Mgmt_System.Controllers
             return View(employee);
         }
 
-        // GET: Employees/Edit/5
         public ActionResult Edit(int? id)
         {
             if (id == null) return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
@@ -60,7 +55,6 @@ namespace A_01_Visitor_Mgmt_System.Controllers
             return View(employee);
         }
 
-        // POST: Employees/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Edit([Bind(Include = "EmployeeId,EmployeeName,Department,Mobile")] Employee employee)
@@ -74,7 +68,6 @@ namespace A_01_Visitor_Mgmt_System.Controllers
             return View(employee);
         }
 
-        // GET: Employees/Delete/5
         public ActionResult Delete(int? id)
         {
             if (id == null) return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
@@ -85,7 +78,6 @@ namespace A_01_Visitor_Mgmt_System.Controllers
             return View(employee);
         }
 
-        // POST: Employees/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public ActionResult DeleteConfirmed(int id)

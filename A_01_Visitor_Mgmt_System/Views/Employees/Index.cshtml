@@ -4,40 +4,129 @@
     ViewBag.Title = "Employees";
 }
 
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>Employees</h2>
-        @Html.ActionLink("Create New", "Create", null, new { @class = "btn btn-success" })
+<style>
+    .glass-card {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(12px);
+        border-radius: 18px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    .gradient-header {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 18px 18px 0 0;
+        color: #fff;
+    }
+
+    .employee-avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .modern-table tbody tr {
+        transition: all 0.2s ease-in-out;
+    }
+
+        .modern-table tbody tr:hover {
+            transform: scale(1.01);
+            background-color: #f9fafb;
+        }
+
+    .btn-pill {
+        border-radius: 50px;
+        padding: 4px 12px;
+        font-size: 0.75rem;
+    }
+</style>
+
+<div class="container my-5">
+
+    <!-- Header -->
+    <div class="glass-card mb-4">
+        <div class="gradient-header p-4 d-flex justify-content-between align-items-center">
+            <div>
+                <h4 class="fw-bold mb-1">Employees</h4>
+                <small class="opacity-75">Manage your organization members</small>
+            </div>
+
+            @Html.ActionLink("+ New Employee", "Create", null,
+                new { @class = "btn btn-light btn-sm fw-semibold shadow" })
+        </div>
+
+        <!-- Search -->
+        <div class="p-3">
+            <input type="text" class="form-control form-control-sm border-0 shadow-sm"
+                   placeholder="🔍 Search by name, department..." />
+        </div>
     </div>
 
-    <div class="table-responsive">
-        <table class="table table-striped table-hover table-bordered align-middle">
-            <thead class="table-dark">
-                <tr>
-                    <th>@Html.DisplayNameFor(model => model.EmployeeId)</th>
-                    <th>@Html.DisplayNameFor(model => model.EmployeeName)</th>
-                    <th>@Html.DisplayNameFor(model => model.Department)</th>
-                    <th>@Html.DisplayNameFor(model => model.Mobile)</th>
-                    <th class="text-center">Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model)
-                {
+    <!-- Table -->
+    <div class="glass-card p-3">
+        <div class="table-responsive">
+            <table class="table modern-table align-middle mb-0">
+                <thead class="text-muted small text-uppercase">
                     <tr>
-                        <td>@Html.DisplayFor(modelItem => item.EmployeeId)</td>
-
-                        <td>@Html.DisplayFor(modelItem => item.EmployeeName)</td>
-                        <td>@Html.DisplayFor(modelItem => item.Department)</td>
-                        <td>@Html.DisplayFor(modelItem => item.Mobile)</td>
-                        <td class="text-center">
-                            @Html.ActionLink("Edit", "Edit", new { id = item.EmployeeId }, new { @class = "btn btn-sm btn-primary me-1" })
-                            @Html.ActionLink("Details", "Details", new { id = item.EmployeeId }, new { @class = "btn btn-sm btn-info text-white me-1" })
-                            @Html.ActionLink("Delete", "Delete", new { id = item.EmployeeId }, new { @class = "btn btn-sm btn-danger" })
-                        </td>
+                        <th>Employee</th>
+                        <th>Department</th>
+                        <th>Mobile</th>
+                        <th class="text-end">Actions</th>
                     </tr>
-                }
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <!-- Employee -->
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="employee-avatar">
+                                        @item.EmployeeName.Substring(0, 1)
+                                    </div>
+                                    <div>
+                                        <div class="fw-semibold">@item.EmployeeName</div>
+                                        <small class="text-muted">ID: @item.EmployeeId</small>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <!-- Department -->
+                            <td>
+                                <span class="badge rounded-pill bg-light text-dark px-3 py-2 shadow-sm">
+                                    @item.Department
+                                </span>
+                            </td>
+
+                            <!-- Mobile -->
+                            <td class="text-muted">
+                                @item.Mobile
+                            </td>
+
+                            <!-- Actions -->
+                            <td class="text-end">
+                                @Html.ActionLink("Edit", "Edit",
+                                    new { id = item.EmployeeId },
+                                    new { @class = "btn btn-outline-primary btn-pill me-1" })
+
+                                @Html.ActionLink("View", "Details",
+                                    new { id = item.EmployeeId },
+                                    new { @class = "btn btn-outline-secondary btn-pill me-1" })
+
+                                @Html.ActionLink("Delete", "Delete",
+                                    new { id = item.EmployeeId },
+                                    new { @class = "btn btn-outline-danger btn-pill" })
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
     </div>
+
 </div>

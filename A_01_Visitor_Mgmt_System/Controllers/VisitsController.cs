@@ -14,7 +14,7 @@ namespace A_01_Visitor_Mgmt_System.Controllers
     {
         private VisitorDBEntities1 db = new VisitorDBEntities1();
 
-        // Session check for all actions
+        
         protected override void OnActionExecuting(ActionExecutingContext filterContext)
         {
             if (Session["UserId"] == null)
@@ -24,7 +24,7 @@ namespace A_01_Visitor_Mgmt_System.Controllers
             base.OnActionExecuting(filterContext);
         }
 
-        // GET: Visits
+        
         public ActionResult Index(string search, DateTime? fromDate, DateTime? toDate, string status, int? employeeId)
         {
             var visits = db.Visits.Include(v => v.Visitor).Include(v => v.Employee).AsQueryable();
@@ -52,7 +52,7 @@ namespace A_01_Visitor_Mgmt_System.Controllers
             return View(visits.OrderByDescending(v => v.CheckIn).ToList());
         }
 
-        // GET: Visits/Details/5
+        
         public ActionResult Details(int? id)
         {
             if (id == null) return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
@@ -63,7 +63,7 @@ namespace A_01_Visitor_Mgmt_System.Controllers
             return View(visit);
         }
 
-        // GET: Visits/Create
+        
         public ActionResult Create()
         {
             ViewBag.EmployeeId = new SelectList(db.Employees, "EmployeeId", "EmployeeName");
@@ -78,11 +78,11 @@ namespace A_01_Visitor_Mgmt_System.Controllers
         {
             if (ModelState.IsValid)
             {
-                // Set CheckIn time and status
+                
                 visit.CheckIn = DateTime.Now;
                 visit.Status = "Checked In";
 
-                // Handle photo upload or use default Visitor1.jpg
+                
                 if (PhotoFile != null && PhotoFile.ContentLength > 0)
                 {
                     string uploadDir = Server.MapPath("~/Images");
@@ -100,15 +100,15 @@ namespace A_01_Visitor_Mgmt_System.Controllers
                 }
                 else
                 {
-                    // If no file uploaded, use default Visitor1.jpg
+                    
                     visit.Photo = "~/Images/Visitor1.jpg";
                 }
 
-                // Add visit to database
+                
                 db.Visits.Add(visit);
                 db.SaveChanges();
 
-                // Send Email to Employee
+                
                 var employee = db.Employees.Find(visit.EmployeeId);
                 var visitor = db.Visitors.Find(visit.VisitorId);
 
@@ -125,7 +125,7 @@ namespace A_01_Visitor_Mgmt_System.Controllers
                 return RedirectToAction("Index");
             }
 
-            // Reload dropdowns if model state invalid
+            
             ViewBag.EmployeeId = new SelectList(db.Employees, "EmployeeId", "EmployeeName", visit.EmployeeId);
             ViewBag.VisitorId = new SelectList(db.Visitors, "VisitorId", "FullName", visit.VisitorId);
             return View(visit);
@@ -157,13 +157,13 @@ namespace A_01_Visitor_Mgmt_System.Controllers
             }
             catch (Exception ex)
             {
-                // Optional: log the exception or ignore it
+                
                 System.Diagnostics.Debug.WriteLine("Email sending failed: " + ex.Message);
             }
         }
 
 
-        // GET: Visits/Edit/5
+       
         public ActionResult Edit(int? id)
         {
             if (id == null) return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
@@ -176,7 +176,7 @@ namespace A_01_Visitor_Mgmt_System.Controllers
             return View(visit);
         }
 
-        // POST: Visits/Edit/5
+        
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Edit([Bind(Include = "VisitId,VisitorId,EmployeeId,InTime,OutTime,Remarks,CheckIn,CheckOut,Status,Photo")] Visit visit)
@@ -193,7 +193,7 @@ namespace A_01_Visitor_Mgmt_System.Controllers
             return View(visit);
         }
 
-        // GET: Visits/Delete/5
+       
         public ActionResult Delete(int? id)
         {
             if (id == null) return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
@@ -204,7 +204,7 @@ namespace A_01_Visitor_Mgmt_System.Controllers
             return View(visit);
         }
 
-        // POST: Visits/Delete/5
+        
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public ActionResult DeleteConfirmed(int id)
@@ -215,7 +215,7 @@ namespace A_01_Visitor_Mgmt_System.Controllers
             return RedirectToAction("Index");
         }
 
-        // Check-Out
+        
         public ActionResult CheckOut(int id)
         {
             var visit = db.Visits.Find(id);

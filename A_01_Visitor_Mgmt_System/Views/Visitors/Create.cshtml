@@ -4,63 +4,126 @@
     ViewBag.Title = "Create Visitor";
 }
 
-<div class="container mt-4">
-    <h2 class="mb-4">Create Visitor</h2>
-
-    @using (Html.BeginForm())
-    {
-        @Html.AntiForgeryToken()
-        @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
-
-        <div class="row g-3">
-            <div class="col-md-6">
-                @Html.LabelFor(m => m.FullName, htmlAttributes: new { @class = "form-label" })
-                @Html.EditorFor(m => m.FullName, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(m => m.FullName, "", new { @class = "text-danger" })
-            </div>
-
-            <div class="col-md-6">
-                @Html.LabelFor(m => m.Mobile, htmlAttributes: new { @class = "form-label" })
-                @Html.EditorFor(m => m.Mobile, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(m => m.Mobile, "", new { @class = "text-danger" })
-            </div>
-
-            <div class="col-md-6">
-                @Html.LabelFor(m => m.Email, htmlAttributes: new { @class = "form-label" })
-                @Html.EditorFor(m => m.Email, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
-            </div>
-
-            <div class="col-md-6">
-                @Html.LabelFor(m => m.Address, htmlAttributes: new { @class = "form-label" })
-                @Html.EditorFor(m => m.Address, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(m => m.Address, "", new { @class = "text-danger" })
-            </div>
-
-            <div class="col-md-6">
-                @Html.LabelFor(m => m.Purpose, htmlAttributes: new { @class = "form-label" })
-                @Html.EditorFor(m => m.Purpose, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(m => m.Purpose, "", new { @class = "text-danger" })
-            </div>
-
-            <div class="col-md-6">
-                @Html.LabelFor(m => m.IdProof, htmlAttributes: new { @class = "form-label" })
-                @Html.EditorFor(m => m.IdProof, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(m => m.IdProof, "", new { @class = "text-danger" })
-            </div>
-
-            <div class="col-md-6">
-                @Html.LabelFor(m => m.CreatedDate, htmlAttributes: new { @class = "form-label" })
-                @Html.EditorFor(m => m.CreatedDate, new { htmlAttributes = new { @class = "form-control", type = "datetime-local" } })
-                @Html.ValidationMessageFor(m => m.CreatedDate, "", new { @class = "text-danger" })
-            </div>
-
-            <div class="col-12 mt-3">
-                <button type="submit" class="btn btn-primary">Create</button>
-                @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary ms-2" })
-            </div>
-        </div>
+<style>
+    .glass-form {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(14px);
+        border-radius: 20px;
+        box-shadow: 0 25px 45px rgba(0,0,0,0.1);
     }
+
+    .form-header {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 20px 20px 0 0;
+        color: white;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 12px;
+        border: 1px solid #e5e7eb;
+    }
+
+        .form-control:focus {
+            box-shadow: 0 0 0 0.15rem rgba(102, 126, 234, 0.25);
+            border-color: #667eea;
+        }
+
+    .btn-pill {
+        border-radius: 50px;
+        padding: 10px 26px;
+        font-weight: 500;
+    }
+</style>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+
+            <div class="glass-form">
+
+                <!-- Header -->
+                <div class="form-header p-4">
+                    <h4 class="fw-bold mb-1">Create Visitor</h4>
+                    <small class="opacity-75">
+                        Enter visitor details for entry management
+                    </small>
+                </div>
+
+                <!-- Form -->
+                <div class="p-4">
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+
+                        @Html.ValidationSummary(true, "", new { @class = "alert alert-danger mb-4" })
+
+                        <div class="row g-4">
+
+                            <div class="col-md-6">
+                                @Html.LabelFor(m => m.FullName, new { @class = "form-label fw-semibold" })
+                                @Html.EditorFor(m => m.FullName,
+                                    new { htmlAttributes = new { @class = "form-control", placeholder = "John Doe" } })
+                                @Html.ValidationMessageFor(m => m.FullName, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <div class="col-md-6">
+                                @Html.LabelFor(m => m.Mobile, new { @class = "form-label fw-semibold" })
+                                @Html.EditorFor(m => m.Mobile,
+                                    new { htmlAttributes = new { @class = "form-control", placeholder = "9876543210" } })
+                                @Html.ValidationMessageFor(m => m.Mobile, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <div class="col-md-6">
+                                @Html.LabelFor(m => m.Email, new { @class = "form-label fw-semibold" })
+                                @Html.EditorFor(m => m.Email,
+                                    new { htmlAttributes = new { @class = "form-control", placeholder = "email@example.com" } })
+                                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <div class="col-md-6">
+                                @Html.LabelFor(m => m.Address, new { @class = "form-label fw-semibold" })
+                                @Html.EditorFor(m => m.Address,
+                                    new { htmlAttributes = new { @class = "form-control", placeholder = "City, State" } })
+                                @Html.ValidationMessageFor(m => m.Address, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <div class="col-md-6">
+                                @Html.LabelFor(m => m.Purpose, new { @class = "form-label fw-semibold" })
+                                @Html.EditorFor(m => m.Purpose,
+                                    new { htmlAttributes = new { @class = "form-control", placeholder = "Meeting / Interview" } })
+                                @Html.ValidationMessageFor(m => m.Purpose, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <div class="col-md-6">
+                                @Html.LabelFor(m => m.IdProof, new { @class = "form-label fw-semibold" })
+                                @Html.EditorFor(m => m.IdProof,
+                                    new { htmlAttributes = new { @class = "form-control", placeholder = "Aadhar / PAN / DL" } })
+                                @Html.ValidationMessageFor(m => m.IdProof, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <div class="col-md-6">
+                                @Html.LabelFor(m => m.CreatedDate, new { @class = "form-label fw-semibold" })
+                                @Html.EditorFor(m => m.CreatedDate,
+                                    new { htmlAttributes = new { @class = "form-control", type = "datetime-local" } })
+                                @Html.ValidationMessageFor(m => m.CreatedDate, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="col-12 text-end mt-4">
+                                <button type="submit" class="btn btn-primary btn-pill shadow">
+                                    Create Visitor
+                                </button>
+                                @Html.ActionLink("Back", "Index", null,
+                                    new { @class = "btn btn-outline-secondary btn-pill ms-2" })
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
 </div>
 
 @section Scripts {

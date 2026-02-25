@@ -1,51 +1,169 @@
 ﻿@model IEnumerable<A_01_Visitor_Mgmt_System.Models.Visitor>
 
 @{
-    ViewBag.Title = "Index";
+    ViewBag.Title = "Visitor Management";
 }
 
-<h2 class="mb-4">Visitor List</h2>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
 
-<p>
-    @Html.ActionLink("Create New", "Create", null, new { @class = "btn btn-primary" })
-</p>
+<style>
+    body {
+        background-color: #f4f7f6;
+        font-family: 'Inter', 'Segoe UI', sans-serif;
+    }
 
-<div class="table-responsive">
-    <table class="table table-striped table-hover table-bordered align-middle">
-        <thead class="table-dark">
-            <tr>
-                <th>@Html.DisplayNameFor(model => model.VisitorId)</th>
-                <th>@Html.DisplayNameFor(model => model.FullName)</th>
-                <th>@Html.DisplayNameFor(model => model.Mobile)</th>
-                <th>@Html.DisplayNameFor(model => model.Email)</th>
-                <th>@Html.DisplayNameFor(model => model.Address)</th>
-                <th>@Html.DisplayNameFor(model => model.Purpose)</th>
-                <th>@Html.DisplayNameFor(model => model.IdProof)</th>
-                <th>@Html.DisplayNameFor(model => model.CreatedDate)</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>@Html.DisplayFor(modelItem => item.VisitorId)</td>
-                    <td>@Html.DisplayFor(modelItem => item.FullName)</td>
-                    <td>@Html.DisplayFor(modelItem => item.Mobile)</td>
-                    <td>@Html.DisplayFor(modelItem => item.Email)</td>
-                    <td>@Html.DisplayFor(modelItem => item.Address)</td>
-                    <td>@Html.DisplayFor(modelItem => item.Purpose)</td>
-                    <td>@Html.DisplayFor(modelItem => item.IdProof)</td>
-                    <td>@Html.DisplayFor(modelItem => item.CreatedDate)</td>
-                    <td>
-                        <div class="btn-group" role="group">
-                            @Html.ActionLink("Edit", "Edit", new { id = item.VisitorId }, new { @class = "btn btn-sm btn-warning" })
-                            @Html.ActionLink("Details", "Details", new { id = item.VisitorId }, new { @class = "btn btn-sm btn-info" })
-                            @Html.ActionLink("Delete", "Delete", new { id = item.VisitorId }, new { @class = "btn btn-sm btn-danger" })
-                        </div>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+    .card {
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    /* Hover effect for rows */
+    .table-hover tbody tr {
+        transition: background-color 0.2s ease;
+    }
+
+        .table-hover tbody tr:hover {
+            background-color: #f1f5ff !important;
+            cursor: pointer;
+        }
+
+    /* Modern Table Header */
+    .table thead th {
+        background-color: #f8f9fa;
+        color: #6c757d;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+        border-bottom: 1px solid #eee;
+    }
+
+    /* Search Bar Styling */
+    .search-input {
+        border-radius: 10px;
+        padding-left: 40px;
+        border: 1px solid #dee2e6;
+    }
+
+    .search-icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #adb5bd;
+    }
+
+    /* Dynamic Avatar Colors */
+    .avatar-circle {
+        width: 42px;
+        height: 42px;
+        font-size: 1rem;
+        font-weight: 600;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .btn-create {
+        border-radius: 12px;
+        padding: 10px 24px;
+        font-weight: 600;
+        transition: transform 0.2s;
+    }
+
+        .btn-create:hover {
+            transform: translateY(-2px);
+        }
+</style>
+
+<div class="container py-5">
+    <div class="row align-items-center mb-5">
+        <div class="col-md-6">
+            <h2 class="fw-bold text-dark mb-1">Visitor Directory</h2>
+            <p class="text-muted">Total Active Records: <span class="badge bg-primary rounded-pill">@Model.Count()</span></p>
+        </div>
+        <div class="col-md-6 text-md-end">
+            <a href="@Url.Action("Create")" class="btn btn-primary btn-create shadow">
+                <i class="bi bi-person-plus-fill me-2"></i>New Registration
+            </a>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="position-relative">
+                <i class="bi bi-search search-icon"></i>
+                <input type="text" class="form-control search-input shadow-sm" placeholder="Search by name or ID...">
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ps-4 py-3">Visitor</th>
+                            <th class="py-3">Contact Information</th>
+                            <th class="py-3">Visit Purpose</th>
+                            <th class="py-3">Verification</th>
+                            <th class="py-3 text-center pe-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            // Logic to vary avatar colors based on ID
+                            string[] colors = { "bg-primary", "bg-success", "bg-info", "bg-warning", "bg-danger" };
+                            string randomColor = colors[item.VisitorId % colors.Length];
+
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="d-flex align-items-center">
+                                        <div class="@randomColor text-white rounded-circle d-flex align-items-center justify-content-center me-3 avatar-circle">
+                                            @item.FullName.Substring(0, 1).ToUpper()
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold text-dark mb-0">@item.FullName</div>
+                                            <span class="text-muted" style="font-size: 0.75rem;">Ref: #V-@item.VisitorId.ToString("D4")</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-column">
+                                        <span class="small fw-semibold text-dark"><i class="bi bi-phone me-1"></i> @item.Mobile</span>
+                                        <span class="small text-muted">@item.Email</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge rounded-pill bg-light text-primary border border-primary-subtle px-3 py-2" style="font-size: 0.75rem;">
+                                        <i class="bi bi-info-circle-fill me-1"></i> @item.Purpose
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-card-checklist text-success me-2"></i>
+                                        <span class="text-uppercase small fw-bold text-secondary">@item.IdProof</span>
+                                    </div>
+                                </td>
+                                <td class="text-center pe-4">
+                                    <div class="dropdown">
+                                        <button class="btn btn-light btn-sm rounded-circle shadow-sm" type="button" data-bs-toggle="dropdown" style="width: 32px; height: 32px; padding: 0;">
+                                            <i class="bi bi-three-dots-vertical"></i>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0">
+                                            <li><a class="dropdown-item py-2" href="@Url.Action("Edit", new { id = item.VisitorId })"><i class="bi bi-pencil me-2 text-warning"></i> Edit Details</a></li>
+                                            <li><a class="dropdown-item py-2" href="@Url.Action("Details", new { id = item.VisitorId })"><i class="bi bi-eye me-2 text-info"></i> View Full Profile</a></li>
+                                            <li><hr class="dropdown-divider"></li>
+                                            <li><a class="dropdown-item py-2 text-danger" href="@Url.Action("Delete", new { id = item.VisitorId })"><i class="bi bi-trash3 me-2"></i> Remove Record</a></li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 </div>
